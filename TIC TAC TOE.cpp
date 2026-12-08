@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -19,7 +20,7 @@ void displayBoard() {
         for(int j = 0; j < 4; j++) {
 
             if(board[i][j] == 0)
-                printf(" %2d ", (i * 4) + j + 1);
+                printf("    ");
 
             else if(board[i][j] == 1)
                 printf("  X ");
@@ -95,6 +96,7 @@ int main() {
     int player = 1;
     int turn = 0;
     int winner;
+    int ch;
 
     printf("\n================================\n");
     printf("       WELCOME TO THE GAME\n");
@@ -108,13 +110,29 @@ int main() {
                player, (player == 1) ? 'X' : 'O');
 
         printf("Enter position (1-16): ");
-        scanf("%d", &choice);
+
+        // Check if input is a valid number
+        if(scanf("%d", &choice) != 1) {
+
+            printf("\n================================\n");
+            printf("       INVALID INPUT!\n");
+            printf("       GAME OVER!\n");
+            printf("================================\n");
+
+            while((ch = getchar()) != '\n' && ch != EOF);
+
+            return 0;
+        }
 
         // Check valid position
         if(choice < 1 || choice > 16) {
 
-            printf("\nInvalid position! Try again.\n");
-            continue;
+            printf("\n================================\n");
+            printf("       INVALID CHOICE!\n");
+            printf("       GAME OVER!\n");
+            printf("================================\n");
+
+            return 0;
         }
 
         // Convert position into row and column
@@ -124,8 +142,12 @@ int main() {
         // Check if position is occupied
         if(board[r][c] != 0) {
 
-            printf("\nPosition already taken! Try again.\n");
-            continue;
+            printf("\n================================\n");
+            printf("       POSITION ALREADY TAKEN!\n");
+            printf("       GAME OVER!\n");
+            printf("================================\n");
+
+            return 0;
         }
 
         // Place player's mark
