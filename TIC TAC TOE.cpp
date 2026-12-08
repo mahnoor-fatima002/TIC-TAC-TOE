@@ -144,10 +144,10 @@ int main() {
 
             printf("\n================================\n");
             printf("       POSITION ALREADY TAKEN!\n");
-            printf("       GAME OVER!\n");
+            printf("       TRY AGAIN!\n");
             printf("================================\n");
 
-            return 0;
+            continue;
         }
 
         // Place player's mark
